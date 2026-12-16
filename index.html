@@ -1,10 +1,91 @@
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-  <title>Harsh</title>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Harsh Web Developer</title>
+  <style>
+    * { margin: 0; padding: 0; box-sizing: border-box; }
+      body {
+        font-family: Arial, sans-serif;
+        background: #0f172a;
+        color: #e2e8f0;
+        line-height: 1.6;
+      }
+      header {
+        text-align: center;
+        padding: 80px 20px 50px;
+      } 
+      header h1 { font-size: 2.8rem; colors: #f59e0b; }
+      header p { margin-top: 10px; color: #94a3b8; font-size: 1.1rem; }
+      .btn {
+        display: inline-block;
+        margin-top: 25px;
+        padding: 12px 28px;
+        background: #f59e0b; 
+        color: #0f172a;
+        text-decoration: none;
+        font-wight: bold;
+        border-radius: 8px;
+      }
+      section { max-width: 900px;  margin: 0 auto; padding: 40px 20px; }
+      h2 { color: #f59e0b; margin-bottom: 20px; }
+      .grid {
+        display: garid;
+        grid-template-coloumns: repeat(auto-fit, minmax(240px, 1fr));
+        gap: 18px;
+      }
+      .card { 
+        background: #1e293b;
+        paadding: 22px;
+        border-radius: 12px;
+        border: 1px solid #334155;
+      } 
+      .card h3 { margin-bottom: 8px; }
+     footer {
+       text-align: center;
+       padding: 30px;
+       color: #64748b;
+       border-top: 1px solid #1e293b;
+     }
+    </style>
   </head>
   <body>
-    <h1>Harsh</h1>
-    <p>Main web development seek raha hoon.</p>
+
+    <header>
+      <h1>Harsh</h1>
+      <p>Web Developer & Designer in the making</p>
+      <a clacc="btn" href="#contact">contact Me</a>
+    </header>
+
+    <section>
+      <h2>About</h2>
+      <p>Main web developmen, design aur digital products banana seekh raha hoon. Roza practice karke real projects bana raha hoon.</p>
+    </section>
+
+    <section>
+      <h2>Skills</h2>
+      <div class="grid">
+        <div class="card"><h3>HTML</h3><p>Clean page structure</p></div>
+        <div class="card"><h3>CSS</h3><p>Responsive design</p></div>
+        <div class="card"><h3>JavaScript</h3><p>Learing interactivity</p></div>
+      </div>
+    </section>
+
+    <section>
+      <h2>Projects</h2>
+      <div class="grid">
+        <div class="card"><h3>My First Site</h3><p>GitHub Page par live pehli site.</p></div>
+        <div class="card"><h3>Business Website</h3><p>Flour mill machinery ka demo page.</p></div>
+      </div>
+    </section>
+
+    <section id="contact">
+      <h2>Contact</h2>
+      <p>GitHub: <a href="https://github.com/wankhadeh20" style="color:#59e0n">wankhadeh20</a></p>
+    </section>
+
+    <footer>&copy; 2026 Harsh. Built with HTML & CSS.</footer>
+
   </body>
 </html>
