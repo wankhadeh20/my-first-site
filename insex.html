@@ -1,1 +1,427 @@
-index.htmll
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Glow &amp; Groom Unisex Salon | Dharampeth, Nagpur</title>
+<meta name="description" content="Glow & Groom, Dharampeth, Nagpur. Haircuts, hair spa, facials, waxing and bridal makeup. Appointment only, branded products.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Gloock&family=DM+Sans:wght@400;500;700&display=swap" rel="stylesheet">
+<style>
+:root{
+  --wine:#3A0B17;
+  --maroon:#6B1730;
+  --gold:#C9A24B;
+  --gold-soft:#E8D49D;
+  --blush:#F7EAE4;
+  --paper:#FFF9F5;
+  --ink:#2A1015;
+  --muted:#6F5159;
+  --radius:18px;
+}
+*{box-sizing:border-box;margin:0;padding:0}
+html{scroll-behavior:smooth}
+body{font-family:"DM Sans",system-ui,sans-serif;color:var(--ink);background:var(--paper);line-height:1.6;font-size:17px}
+h1,h2,h3{font-family:"Gloock",Georgia,serif;font-weight:400;line-height:1.15}
+a{color:inherit}
+img,svg{display:block;max-width:100%}
+:focus-visible{outline:3px solid var(--gold);outline-offset:3px}
+.wrap{width:min(1120px,92%);margin-inline:auto}
+.section{padding:84px 0}
+.section h2{font-size:clamp(2rem,4.5vw,3rem);margin-bottom:14px}
+.lead{color:var(--muted);max-width:56ch;margin-bottom:40px}
+
+/* Buttons */
+.btn{display:inline-block;padding:14px 26px;border-radius:999px;font-weight:700;text-decoration:none;border:2px solid transparent;cursor:pointer;font:inherit;font-weight:700;transition:transform .15s ease,background .15s ease}
+.btn:active{transform:scale(.97)}
+.btn-gold{background:var(--gold);color:var(--wine)}
+.btn-gold:hover{background:var(--gold-soft)}
+.btn-line{border-color:var(--gold);color:var(--gold-soft)}
+.btn-line:hover{background:rgba(201,162,75,.15)}
+.btn-wine{background:var(--maroon);color:#fff}
+.btn-wine:hover{background:var(--wine)}
+
+/* Header */
+.site-header{position:sticky;top:0;z-index:20;background:var(--wine);border-bottom:1px solid rgba(201,162,75,.35)}
+.nav{display:flex;align-items:center;justify-content:space-between;padding:12px 0}
+.logo{font-family:"Gloock",serif;font-size:1.4rem;color:var(--gold-soft);text-decoration:none}
+.logo span{color:#fff}
+.nav-links{display:flex;gap:26px;list-style:none}
+.nav-links a{color:#F3DDE0;text-decoration:none;font-weight:500}
+.nav-links a:hover{color:var(--gold)}
+.nav .btn{padding:10px 20px}
+
+/* Hero */
+.hero{background:radial-gradient(900px 500px at 85% 20%,rgba(201,162,75,.18),transparent 60%),var(--wine);color:#fff;padding:70px 0 90px;overflow:hidden}
+.hero-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:center}
+.hero h1{font-size:clamp(3rem,8vw,5.6rem);color:var(--gold-soft);margin-bottom:20px}
+.hero p{font-size:1.15rem;color:#F0D9DC;max-width:44ch;margin-bottom:30px}
+.hero-actions{display:flex;flex-wrap:wrap;gap:14px;margin-bottom:28px}
+.status{display:inline-flex;align-items:center;gap:10px;padding:8px 16px;border:1px solid rgba(201,162,75,.5);border-radius:999px;font-size:.95rem;color:#F7E9EB}
+.dot{width:10px;height:10px;border-radius:50%;background:#888}
+.status.open .dot{background:#5FD38D;box-shadow:0 0 0 4px rgba(95,211,141,.2)}
+.status.closed .dot{background:#E58A8A}
+.mirror{width:min(380px,86%);margin-inline:auto;filter:drop-shadow(0 30px 40px rgba(0,0,0,.45))}
+
+/* Hero load sequence, the only auto motion */
+@keyframes rise{from{opacity:0;transform:translateY(24px)}to{opacity:1;transform:none}}
+@keyframes twinkle{0%,100%{opacity:.35}50%{opacity:1}}
+.hero-text>*{animation:rise .7s ease both}
+.hero-text>*:nth-child(2){animation-delay:.12s}
+.hero-text>*:nth-child(3){animation-delay:.24s}
+.hero-text>*:nth-child(4){animation-delay:.36s}
+.mirror{animation:rise .9s .2s ease both}
+.spark{animation:twinkle 3s ease-in-out infinite}
+.spark.b{animation-delay:1.2s}
+.spark.c{animation-delay:2.1s}
+
+/* Price list */
+.price-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px}
+.price-col{background:#fff;border:1px solid #EBD9D2;border-radius:var(--radius);padding:28px 26px}
+.price-col h3{font-size:1.5rem;color:var(--maroon);margin-bottom:6px}
+.price-col .sub{color:var(--muted);font-size:.95rem;margin-bottom:18px}
+.price-col ul{list-style:none}
+.price-col li{display:flex;align-items:baseline;gap:8px;padding:9px 0}
+.price-col .dots{flex:1;border-bottom:2px dotted #D9BFB6;transform:translateY(-4px)}
+.price-col .amt{font-weight:700;color:var(--maroon);white-space:nowrap}
+.note{margin-top:22px;color:var(--muted);font-size:.95rem}
+
+/* Gallery */
+.gallery{background:var(--blush)}
+.arches{display:grid;grid-template-columns:repeat(4,1fr);gap:22px}
+.arch{border-radius:999px 999px 14px 14px;aspect-ratio:3/4.2;padding:12px;background:linear-gradient(160deg,var(--gold),var(--gold-soft))}
+.arch-in{height:100%;border-radius:999px 999px 8px 8px;display:flex;flex-direction:column;align-items:center;justify-content:flex-end;gap:14px;padding:0 10px 26px;color:#fff;text-align:center}
+.arch-in svg{width:56%;margin-bottom:auto;margin-top:34%}
+.arch-in h3{font-size:1.25rem}
+.a1{background:linear-gradient(180deg,#8A2342,#4A0F22)}
+.a2{background:linear-gradient(180deg,#B5566B,#6B1730)}
+.a3{background:linear-gradient(180deg,#5E1224,#2D0711)}
+.a4{background:linear-gradient(180deg,#7A3A2E,#3A0B17)}
+.ph-note{margin-top:20px;color:var(--muted);font-size:.9rem}
+
+/* Why us */
+.why{background:var(--maroon);color:#fff}
+.why h2{color:var(--gold-soft)}
+.why-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:28px;margin-top:36px}
+.why-item{border-top:3px solid var(--gold);padding-top:18px}
+.why-item h3{font-size:1.4rem;margin-bottom:8px}
+.why-item p{color:#F0D9DC}
+.about{display:grid;grid-template-columns:1fr 1fr;gap:40px;align-items:end}
+.about p{color:#F0D9DC;font-size:1.1rem;max-width:46ch}
+
+/* Reviews */
+.reviews{display:grid;grid-template-columns:repeat(3,1fr);gap:24px}
+.review{background:#fff;border:1px solid #EBD9D2;border-radius:var(--radius);padding:26px}
+.review:nth-child(2){background:var(--blush)}
+.stars{color:var(--gold);letter-spacing:3px;margin-bottom:10px}
+.review p{margin-bottom:14px}
+.review b{color:var(--maroon)}
+
+/* Booking */
+.book{background:var(--blush)}
+.book-grid{display:grid;grid-template-columns:1.1fr .9fr;gap:40px;align-items:start}
+form{background:#fff;border:1px solid #EBD9D2;border-radius:var(--radius);padding:30px;display:grid;gap:16px}
+label{font-weight:700;font-size:.95rem;display:grid;gap:6px}
+input,select{font:inherit;padding:13px 14px;border:1.5px solid #D9BFB6;border-radius:12px;background:var(--paper);color:var(--ink)}
+input:focus,select:focus{border-color:var(--maroon)}
+.hours{background:var(--wine);color:#fff;border-radius:var(--radius);padding:30px}
+.hours h3{color:var(--gold-soft);font-size:1.5rem;margin-bottom:14px}
+.hours table{width:100%;border-collapse:collapse}
+.hours td{padding:9px 0;border-bottom:1px solid rgba(255,255,255,.12)}
+.hours td:last-child{text-align:right}
+.hours .off td{color:#E9A6AE}
+
+/* Contact */
+.contact-grid{display:grid;grid-template-columns:.8fr 1.2fr;gap:36px}
+.contact-list{list-style:none;display:grid;gap:18px}
+.contact-list b{display:block;color:var(--maroon)}
+.contact-list a{color:var(--maroon);font-weight:500}
+.map{border:0;width:100%;height:100%;min-height:320px;border-radius:var(--radius)}
+
+/* Footer */
+footer{background:var(--wine);color:#E8CDD1;padding:34px 0;text-align:center;font-size:.95rem}
+footer .logo{display:inline-block;margin-bottom:6px}
+
+/* Floating WhatsApp */
+.float-wa{position:fixed;right:16px;bottom:16px;z-index:30;display:none;align-items:center;gap:8px;background:#25D366;color:#073B1C;font-weight:700;text-decoration:none;padding:13px 18px;border-radius:999px;box-shadow:0 8px 24px rgba(0,0,0,.3)}
+
+/* Responsive */
+@media (max-width:900px){
+  .hero-grid,.about,.book-grid,.contact-grid{grid-template-columns:1fr}
+  .price-grid,.why-grid,.reviews{grid-template-columns:1fr}
+  .arches{grid-template-columns:repeat(2,1fr)}
+  .nav-links{display:none}
+  .section{padding:60px 0}
+  .hero{padding:44px 0 64px}
+  .mirror{width:min(300px,80%)}
+  .float-wa{display:inline-flex}
+}
+@media (prefers-reduced-motion:reduce){
+  *{animation:none !important;scroll-behavior:auto !important}
+}
+</style>
+</head>
+<body>
+
+<header class="site-header">
+  <div class="wrap nav">
+    <a class="logo" href="#top">Glow <span>&amp;</span> Groom</a>
+    <ul class="nav-links">
+      <li><a href="#prices">Prices</a></li>
+      <li><a href="#gallery">Gallery</a></li>
+      <li><a href="#reviews">Reviews</a></li>
+      <li><a href="#book">Book</a></li>
+      <li><a href="#contact">Contact</a></li>
+    </ul>
+    <a class="btn btn-gold" href="#book">Book now</a>
+  </div>
+</header>
+
+<main id="top">
+
+  <!-- HERO -->
+  <section class="hero">
+    <div class="wrap hero-grid">
+      <div class="hero-text">
+        <h1>Book your glow.</h1>
+        <p>Hair, skin and bridal in Dharampeth, Nagpur. Appointment only, so you are never kept waiting.</p>
+        <div class="hero-actions">
+          <a class="btn btn-gold" data-wa="Hi Glow & Groom, I want to book an appointment." href="#">Book on WhatsApp</a>
+          <a class="btn btn-line" href="#prices">See prices</a>
+        </div>
+        <div class="status" id="status"><span class="dot"></span><span id="status-text">Open 10 AM to 8 PM, Monday off</span></div>
+      </div>
+
+      <!-- Mirror graphic -->
+      <svg class="mirror" viewBox="0 0 400 520" role="img" aria-label="Arched mirror with golden scissors">
+        <defs>
+          <linearGradient id="glass" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#8A2342"/>
+            <stop offset="1" stop-color="#4A0F22"/>
+          </linearGradient>
+          <linearGradient id="goldg" x1="0" y1="0" x2="1" y2="1">
+            <stop offset="0" stop-color="#E8D49D"/>
+            <stop offset="1" stop-color="#C9A24B"/>
+          </linearGradient>
+        </defs>
+        <path d="M10 520V200A190 190 0 0 1 390 200V520Z" fill="url(#goldg)"/>
+        <path d="M32 508V204A168 168 0 0 1 368 204V508Z" fill="url(#glass)"/>
+        <path d="M48 496V206A152 152 0 0 1 352 206V496Z" fill="none" stroke="#E8D49D" stroke-opacity=".55" stroke-width="2"/>
+        <!-- scissors -->
+        <g stroke="url(#goldg)" stroke-width="9" stroke-linecap="round" fill="none">
+          <path d="M168 392L236 212"/>
+          <path d="M232 392L164 212"/>
+          <circle cx="152" cy="424" r="30"/>
+          <circle cx="248" cy="424" r="30"/>
+        </g>
+        <circle cx="200" cy="310" r="8" fill="#FFF9F5"/>
+        <!-- sparkles -->
+        <path class="spark" d="M96 170l7 18 18 7-18 7-7 18-7-18-18-7 18-7z" fill="#E8D49D"/>
+        <path class="spark b" d="M308 246l5 13 13 5-13 5-5 13-5-13-13-5 13-5z" fill="#E8D49D"/>
+        <path class="spark c" d="M286 130l4 10 10 4-10 4-4 10-4-10-10-4 10-4z" fill="#FFF9F5"/>
+        <text x="200" y="478" text-anchor="middle" font-family="Gloock,serif" font-size="22" fill="#E8D49D">Since 2018</text>
+      </svg>
+    </div>
+  </section>
+
+  <!-- PRICES -->
+  <section class="section" id="prices">
+    <div class="wrap">
+      <h2>Services and prices</h2>
+      <p class="lead">Clear rates, no surprises at the counter. Final price can change with hair length and product used.</p>
+
+      <div class="price-grid">
+        <div class="price-col">
+          <h3>Hair</h3>
+          <p class="sub">Cuts, care and grooming</p>
+          <ul>
+            <li><span>Haircut, men</span><span class="dots"></span><span class="amt">₹150</span></li>
+            <li><span>Haircut, women</span><span class="dots"></span><span class="amt">₹300</span></li>
+            <li><span>Beard trim</span><span class="dots"></span><span class="amt">₹80</span></li>
+            <li><span>Hair spa</span><span class="dots"></span><span class="amt">₹800</span></li>
+          </ul>
+        </div>
+        <div class="price-col">
+          <h3>Skin</h3>
+          <p class="sub">Glow and clean-up</p>
+          <ul>
+            <li><span>Facial</span><span class="dots"></span><span class="amt">from ₹600</span></li>
+            <li><span>Waxing</span><span class="dots"></span><span class="amt">from ₹400</span></li>
+          </ul>
+        </div>
+        <div class="price-col">
+          <h3>Bridal</h3>
+          <p class="sub">Your big day, planned properly</p>
+          <ul>
+            <li><span>Bridal makeup</span><span class="dots"></span><span class="amt">from ₹8,000</span></li>
+            <li><span>Free bridal trial</span><span class="dots"></span><span class="amt">₹0</span></li>
+          </ul>
+        </div>
+      </div>
+      <p class="note">Bridal bookings: message us at least 2 weeks before the date.</p>
+    </div>
+  </section>
+
+  <!-- GALLERY -->
+  <section class="section gallery" id="gallery">
+    <div class="wrap">
+      <h2>What we do best</h2>
+      <p class="lead">A few of the looks our clients ask for most.</p>
+      <div class="arches">
+        <div class="arch"><div class="arch-in a1">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#E8D49D" stroke-width="3" stroke-linecap="round" aria-hidden="true"><path d="M10 22h44M14 22v-6a4 4 0 0 1 4-4h28a4 4 0 0 1 4 4v6"/><path d="M18 22v22M26 22v22M34 22v22M42 22v22M50 22v22"/></svg>
+          <h3>Haircuts</h3></div></div>
+        <div class="arch"><div class="arch-in a2">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#E8D49D" stroke-width="3" stroke-linecap="round" aria-hidden="true"><circle cx="32" cy="32" r="7"/><circle cx="32" cy="14" r="8"/><circle cx="32" cy="50" r="8"/><circle cx="14" cy="32" r="8"/><circle cx="50" cy="32" r="8"/></svg>
+          <h3>Hair spa and facials</h3></div></div>
+        <div class="arch"><div class="arch-in a3">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#E8D49D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M8 46l4-26 12 12 8-18 8 18 12-12 4 26z"/><path d="M8 54h48"/></svg>
+          <h3>Bridal makeup</h3></div></div>
+        <div class="arch"><div class="arch-in a4">
+          <svg viewBox="0 0 64 64" fill="none" stroke="#E8D49D" stroke-width="3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="8" y="26" width="34" height="12" rx="3"/><path d="M42 32h14M14 38v10M24 38v10"/></svg>
+          <h3>Beard and grooming</h3></div></div>
+      </div>
+      <p class="ph-note">Real photos of your work can replace these tiles later.</p>
+    </div>
+  </section>
+
+  <!-- ABOUT + WHY -->
+  <section class="section why" id="about">
+    <div class="wrap">
+      <div class="about">
+        <h2>Dharampeth ki trusted salon, since 2018.</h2>
+        <p>Priya Deshmukh has 8 years of experience in hair, skin and bridal work. Sirf branded products, hygienic tools, aur experienced stylists.</p>
+      </div>
+      <div class="why-grid">
+        <div class="why-item"><h3>Appointment only</h3><p>Your slot is yours. Koi wait nahi, koi bheed nahi.</p></div>
+        <div class="why-item"><h3>Branded products</h3><p>We use L'Oréal and Lakmé, nothing unbranded on your skin or hair.</p></div>
+        <div class="why-item"><h3>Free bridal trial</h3><p>See your look before the wedding day, and change what you don't like.</p></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- REVIEWS -->
+  <section class="section" id="reviews">
+    <div class="wrap">
+      <h2>What clients say</h2>
+      <p class="lead">Words from people who sat in our chairs.</p>
+      <div class="reviews">
+        <div class="review"><div class="stars" aria-label="5 stars">★★★★★</div><p>Bridal look bilkul waisa bana jaisa chahiye tha.</p><b>Sneha K.</b></div>
+        <div class="review"><div class="stars" aria-label="5 stars">★★★★★</div><p>Clean jagah, fair price.</p><b>Rahul M.</b></div>
+        <div class="review"><div class="stars" aria-label="5 stars">★★★★★</div><p>Hair spa ke baad baal softer aur shiny lage. Time pe start kiya.</p><b>Anjali T.</b></div>
+      </div>
+    </div>
+  </section>
+
+  <!-- BOOKING -->
+  <section class="section book" id="book">
+    <div class="wrap">
+      <h2>Book your slot</h2>
+      <p class="lead">Fill this in and it opens WhatsApp with your message ready to send.</p>
+      <div class="book-grid">
+        <form id="bookForm">
+          <label>Your name
+            <input type="text" id="name" placeholder="e.g. Neha" required>
+          </label>
+          <label>Service
+            <select id="service" required>
+              <option value="">Choose a service</option>
+              <option>Haircut (men)</option>
+              <option>Haircut (women)</option>
+              <option>Beard trim</option>
+              <option>Hair spa</option>
+              <option>Facial</option>
+              <option>Waxing</option>
+              <option>Bridal makeup</option>
+            </select>
+          </label>
+          <label>Preferred day and time
+            <input type="text" id="when" placeholder="e.g. Saturday, 5 PM" required>
+          </label>
+          <button class="btn btn-wine" type="submit">Send on WhatsApp</button>
+        </form>
+
+        <div class="hours">
+          <h3>Opening hours</h3>
+          <table>
+            <tr><td>Tuesday to Sunday</td><td>10 AM to 8 PM</td></tr>
+            <tr class="off"><td>Monday</td><td>Closed</td></tr>
+          </table>
+          <p style="margin-top:18px;color:#F0D9DC">Appointment only. Walk-ins are taken when a slot is free.</p>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- CONTACT -->
+  <section class="section" id="contact">
+    <div class="wrap">
+      <h2>Find us</h2>
+      <p class="lead">Dharampeth, Nagpur.</p>
+      <div class="contact-grid">
+        <ul class="contact-list">
+          <li><b>Address</b>Shop 4, Laxmi Plaza, Dharampeth, Nagpur</li>
+          <li><b>Phone and WhatsApp</b><a id="phoneLink" href="#">98XXXXXX10</a></li>
+          <li><b>Instagram</b><a href="https://instagram.com/glowandgroom.ngp" target="_blank" rel="noopener">@glowandgroom.ngp</a></li>
+          <li><b>Timing</b>Every day 10 AM to 8 PM, Monday off</li>
+        </ul>
+        <iframe class="map" title="Map of Dharampeth, Nagpur" loading="lazy"
+          src="https://www.google.com/maps?q=Dharampeth,+Nagpur&amp;output=embed"></iframe>
+      </div>
+    </div>
+  </section>
+
+</main>
+
+<footer>
+  <a class="logo" href="#top">Glow <span>&amp;</span> Groom</a>
+  <div>Shop 4, Laxmi Plaza, Dharampeth, Nagpur</div>
+  <div>&copy; 2026 Glow &amp; Groom Unisex Salon</div>
+</footer>
+
+<a class="float-wa" data-wa="Hi Glow & Groom, I want to book an appointment." href="#">WhatsApp</a>
+
+<script>
+  // Change this one number (country code + number, no + or spaces)
+  const PHONE = "919800000010";
+  const DISPLAY_PHONE = "98XXXXXX10";
+
+  function waLink(text){
+    return "https://wa.me/" + PHONE + "?text=" + encodeURIComponent(text);
+  }
+
+  document.querySelectorAll("[data-wa]").forEach(function(el){
+    el.href = waLink(el.getAttribute("data-wa"));
+    el.target = "_blank";
+    el.rel = "noopener";
+  });
+
+  var phoneLink = document.getElementById("phoneLink");
+  phoneLink.textContent = DISPLAY_PHONE;
+  phoneLink.href = "tel:+" + PHONE;
+
+  // Booking form opens WhatsApp with the message filled in
+  document.getElementById("bookForm").addEventListener("submit", function(e){
+    e.preventDefault();
+    var name = document.getElementById("name").value.trim();
+    var service = document.getElementById("service").value;
+    var when = document.getElementById("when").value.trim();
+    var msg = "Hi Glow & Groom, I am " + name + ". I want to book: " + service + ". Preferred time: " + when + ".";
+    window.open(waLink(msg), "_blank", "noopener");
+  });
+
+  // Open / closed status (Monday off, 10 AM to 8 PM)
+  (function(){
+    var now = new Date();
+    var day = now.getDay();
+    var hour = now.getHours();
+    var open = day !== 1 && hour >= 10 && hour < 20;
+    var box = document.getElementById("status");
+    var text = document.getElementById("status-text");
+    box.classList.add(open ? "open" : "closed");
+    text.textContent = open ? "Open now, till 8 PM" : (day === 1 ? "Closed today, opens Tuesday 10 AM" : "Closed now, opens 10 AM");
+  })();
+</script>
+</body>
+</html>
